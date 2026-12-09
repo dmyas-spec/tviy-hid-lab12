@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -23,3 +23,5 @@ if (!html.includes("<main") || !html.includes("js/landing.js")) {
   throw new Error("The generated landing is incomplete");
 }
 console.log("Static site prepared in dist; private reports and Git metadata excluded.");
+const commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || spawnSync("git", ["rev-parse", "HEAD"], {cwd:root,encoding:"utf8"}).stdout?.trim() || "local";
+await writeFile(path.join(destination, "release.json"), JSON.stringify({commit, project:"tviy-hid-lab12"}));
