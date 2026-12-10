@@ -18,7 +18,12 @@ await mkdir(path.join(destination, "css"), { recursive: true });
 for (const name of ["tailwind.css", "custom-styles.css"]) {
   await cp(path.join(root, "css", name), path.join(destination, "css", name));
 }
-const html = await readFile(path.join(destination, "index.html"), "utf8");
+let html = await readFile(path.join(destination, "index.html"), "utf8");
+for (const name of ["tailwind.css", "custom-styles.css"]) {
+  const css = await readFile(path.join(root, "css", name), "utf8");
+  html = html.replace(`<link href="css/${name}" rel="stylesheet" />`, `<style>${css}</style>`);
+}
+await writeFile(path.join(destination, "index.html"), html);
 if (!html.includes("<main") || !html.includes("js/landing.js")) {
   throw new Error("The generated landing is incomplete");
 }
