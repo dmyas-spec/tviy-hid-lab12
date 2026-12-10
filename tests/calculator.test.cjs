@@ -1,11 +1,10 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');
-const base={quantity:'2',category:'family',gift:false,delivery:'pickup'};
-test('Happy Path and options',async()=>{const {calculate}=await import('../js/calculator-core.mjs');
-assert.equal(calculate(base).total,1200);assert.equal(calculate({...base,gift:true,delivery:'courier'}).total,1480);
-assert.equal(calculate({...base,quantity:'4',delivery:'courier'}).shipping,0);});
-for(const value of ['', ' ', '-1','0','1.5','abc','Infinity','NaN','1e3','21','999999999999999999999'])
-test('Reject '+JSON.stringify(value),async()=>{const {calculate}=await import('../js/calculator-core.mjs');assert.equal(calculate({...base,quantity:value}).ok,false);});
-test('Bounds and tampered options',async()=>{const {calculate}=await import('../js/calculator-core.mjs');
-for(const n of ['1','20'])assert.equal(calculate({...base,quantity:n}).ok,true);
-for(const category of ['__proto__','constructor','unknown'])assert.equal(calculate({...base,category}).ok,false);
-assert.equal(calculate({...base,delivery:'fake'}).ok,false);});
+const buy={mode:'buy',items:[{id:'uno',quantity:'2'}],packaging:'none',delivery:'pickup'};
+const sub={mode:'subscription',plan:'starter',months:'3',quantity:'1',packaging:'gift',delivery:'post'};
+test('Multiple games and per-item packaging',async()=>{const {calculate}=await import('../js/calculator-core.mjs');assert.equal(calculate(buy).total,598);assert.equal(calculate({...buy,items:[{id:'uno',quantity:'2'},{id:'dobble',quantity:'1'}],packaging:'gift',delivery:'courier'}).total,1457);});
+test('Prepaid subscription discount, packing and each shipment',async()=>{const {calculate}=await import('../js/calculator-core.mjs');const r=calculate(sub);assert.equal(r.subtotal,2097);assert.equal(r.discount,104.85);assert.equal(r.packaging,240);assert.equal(r.shipping,240);assert.equal(r.total,2472.15);assert.equal(r.monthly,824.05);});
+for(const value of ['', ' ', '-1','0','1.5','abc','Infinity','NaN','1e3','21','999999999999999999999'])test('Reject quantity '+JSON.stringify(value),async()=>{const {calculate}=await import('../js/calculator-core.mjs');assert.equal(calculate({...buy,items:[{id:'uno',quantity:value}]}).ok,false);});
+test('Shipping threshold uses discounted goods per shipment',async()=>{const {calculate}=await import('../js/calculator-core.mjs');assert.equal(calculate({...buy,items:[{id:'ticket',quantity:'1'}],delivery:'courier'}).shipping,0);assert.equal(calculate({...sub,plan:'expert',quantity:'2'}).shipping,0);assert.equal(calculate({...sub,plan:'expert',months:'12',quantity:'1'}).shipping,960);});
+test('Reject empty, duplicate, unknown and excess cart',async()=>{const {calculate,GAMES}=await import('../js/calculator-core.mjs');for(const items of [[],[{id:'no',quantity:'1'}],[{id:'uno',quantity:'1'},{id:'uno',quantity:'1'}],GAMES.map(g=>({id:g.id,quantity:'20'}))])assert.equal(calculate({...buy,items}).ok,false);});
+test('Reject tampered subscription and options',async()=>{const {calculate}=await import('../js/calculator-core.mjs');for(const input of [null,{...sub,plan:'__proto__'},{...sub,months:'2'},{...sub,months:3},{...sub,quantity:'6'},{...sub,quantity:''},{...buy,packaging:'constructor'},{...buy,delivery:'fake'},{...buy,mode:'fake'}])assert.equal(calculate(input).ok,false);});
+test('All catalog games and all tariff/term combinations yield finite sums',async()=>{const {calculate,GAMES,PLANS,TERMS}=await import('../js/calculator-core.mjs');assert.equal(GAMES.length,20);for(const g of GAMES)assert.equal(calculate({...buy,items:[{id:g.id,quantity:'1'}]}).total,g.price);for(const plan of Object.keys(PLANS))for(const months of Object.keys(TERMS)){const r=calculate({...sub,plan,months});assert.equal(r.ok,true);assert.ok(Number.isFinite(r.total)&&r.total>0);}});

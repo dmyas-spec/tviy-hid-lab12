@@ -899,23 +899,18 @@
         </div>
       </section>
     <section class="calculator-section" id="calculator" aria-labelledby="calc-title" data-calculator>
-<div class="calculator-shell">
-<header class="calculator-heading"><p class="calculator-eyebrow">СПЛАНУЙ СВІЙ ІГРОВИЙ ВЕЧІР</p>
-<h2 id="calc-title">Твій набір. Твоя компанія.</h2>
-<p>Обери ігри та додаткові опції — вартість оновиться одразу.</p></header>
+<div class="calculator-shell"><header class="calculator-heading"><p class="calculator-eyebrow">ЗБЕРИ СВІЙ ІГРОВИЙ ПЛАН</p><h2 id="calc-title">Один вечір чи цілий рік гри?</h2><p>Збери набір із різних ігор або розрахуй щомісячні ігрові бокси.</p><ul class="calculator-features"><li>20 ігор у 5 категоріях</li><li>3 тарифи підписки</li><li>Знижка до 15% за термін</li></ul><p class="calculator-disclaimer">Усі ціни й тарифи — навчальні приклади. Підписка не оформлюється, оплата не списується.</p></header>
 <form class="calculator-card" novalidate>
-<div class="calculator-fields">
-<label>Кількість ігор<input name="quantity" type="number" min="1" max="20" step="1" value="2" required aria-describedby="quantity-help calc-error"><span class="field-hint" id="quantity-help">Від 1 до 20 ігор у наборі</span></label>
-<label>Категорія<select name="category"><option value="family">Сімейні — 600 грн</option><option value="party">Для компанії — 450 грн</option><option value="strategy">Стратегії — 1200 грн</option></select></label>
-<label>Спосіб доставки<select name="delivery"><option value="pickup">Самовивіз — безкоштовно</option><option value="courier">Кур’єр — 120 грн</option></select><span class="field-hint">Від 2000 грн за ігри — доставка безкоштовна</span></label>
-<label class="calculator-gift"><input name="gift" type="checkbox"><span>Подарункове пакування<small>+80 грн за кожну гру</small></span></label>
-</div>
+<label>Формат<select name="mode"><option value="buy">Купівля ігор — власний набір</option><option value="subscription">Підписка — щомісячний бокс</option></select></label>
+<fieldset data-buy-fields><legend>Обери ігри до набору</legend><div class="calculator-fields"><label>Пошук<input name="search" type="search" placeholder="Наприклад, UNO або Катан"></label><label>Категорія<select name="genre"><option value="all">Усі категорії</option><option>Для компанії</option><option>Сімейні</option><option>Стратегії</option><option>Кооперативні</option><option>Для двох</option></select></label></div>
+<p data-game-count class="field-hint"></p><label>Гра<select name="game"></select></label><p data-game-info class="field-hint"></p><button type="button" data-add-game class="add-game">+ Додати до набору</button>
+<h3 class="basket-title">Твій набір</h3><div data-basket class="calculator-basket"></div><p class="field-hint">До 20 примірників кожної гри, до 100 ігор загалом.</p></fieldset>
+<fieldset data-sub-fields hidden disabled><legend>Налаштуй підписку</legend><div class="calculator-fields"><label>Тариф<select name="plan"><option value="starter">Легкий старт — 1 гра, 699 грн/міс.</option><option value="family">Сімейний вечір — 2 гри, 1199 грн/міс.</option><option value="expert">Ігровий клуб — 3 гри, 1699 грн/міс.</option></select></label><label>Термін<select name="months"><option value="1">1 місяць — без знижки</option><option value="3">3 місяці — знижка 5%</option><option value="6">6 місяців — знижка 10%</option><option value="12">12 місяців — знижка 15%</option></select></label><label>Кількість боксів на місяць<input name="quantity" type="number" min="1" max="5" step="1" value="1" aria-describedby="calc-error"></label></div><p class="field-hint">Ігри для боксів підбираються за тарифом. Вартість — за весь термін наперед, без автоматичного продовження. Пакування та доставка рахуються за кожну щомісячну відправку.</p></fieldset>
+<div class="calculator-fields"><label>Пакування<select name="packaging"><option value="none">Звичайне — без доплати</option><option value="gift">Подарункове — +80 грн/шт.</option><option value="premium">Преміум — +150 грн/шт.</option></select></label><label>Доставка<select name="delivery"><option value="pickup">Самовивіз — безкоштовно</option><option value="post">Поштове відділення — 80 грн</option><option value="courier">Кур’єр — 120 грн</option></select></label></div>
+<p class="field-hint">Доставка безкоштовна, якщо вартість ігор після знижки за одну відправку від 2000 грн. Пакування: за примірник гри при купівлі або за бокс при підписці.</p>
 <p data-error id="calc-error" role="alert"></p>
-<div class="calculator-summary"><div><p class="calculator-total-label">Вартість набору</p><output aria-live="polite" aria-atomic="true">—</output></div><p data-breakdown></p></div>
-<div class="calculator-actions"><button type="submit">Підтвердити розрахунок <span aria-hidden="true">→</span></button><button type="reset">Скинути</button></div>
-<p data-status role="status"></p>
-<p class="calculator-note">Навчальний розрахунок. Ціни демонстраційні, замовлення не надсилається.</p>
-</form></div></section>
+<div class="calculator-summary"><p data-description class="field-hint"></p><dl class="cost-lines"><div><dt>Ігри / тариф</dt><dd data-cost="subtotal">—</dd></div><div><dt>Знижка за термін</dt><dd data-cost="discount">—</dd></div><div><dt>Пакування</dt><dd data-cost="packaging">—</dd></div><div><dt>Доставка</dt><dd data-cost="shipping">—</dd></div></dl><div><p data-total-label class="calculator-total-label">Вартість набору</p><output aria-live="polite" aria-atomic="true">—</output></div><p data-monthly class="field-hint"></p><p data-free-shipping class="field-hint"></p></div>
+<div class="calculator-actions"><button type="submit">Підтвердити розрахунок <span aria-hidden="true">→</span></button><button type="reset">Скинути</button></div><p data-status role="status"></p><p class="calculator-note">Навчальний калькулятор. Замовлення й підписка не оформлюються.</p></form></div></section>
 </main>
     <footer class="bg-ink py-12 text-white">
       <div
